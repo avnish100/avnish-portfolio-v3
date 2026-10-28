@@ -20,12 +20,14 @@ export interface Project {
   subtitle: string
   description: string
   category: "case-study" | "project" | "experiment" | "writing"
+  status?: "Live" | "Prototype" | "In progress" | "Proposal"
+  homepageSection?: "selected" | "more"
   tags: string[]
   color: string
   heroImage: string
   client?: string
   role?: string
-  year: string
+  year: string | number
   duration?: string
   team?: string[]
   links?: Array<{ label: string; href: string }>

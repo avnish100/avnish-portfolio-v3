@@ -6,6 +6,28 @@ import { projects, type ContentBlock, type Project } from "../lib/projects"
 const client = getCliClient({ apiVersion: "2026-10-14" })
 const uploadedAssets = new Map<string, string>()
 
+const cardMetadata: Record<string, { status: "Live" | "Prototype" | "In progress" | "Proposal"; homepageSection: "selected" | "more" }> = {
+  "marketing-analytics": { status: "In progress", homepageSection: "selected" },
+  "letterboxd-rss": { status: "Prototype", homepageSection: "selected" },
+  "financial-analyst-agent": { status: "Prototype", homepageSection: "selected" },
+  "the-altarasa": { status: "Live", homepageSection: "selected" },
+  "job-tracker-extension": { status: "Proposal", homepageSection: "more" },
+  "markov-chains-heavy-tails": { status: "In progress", homepageSection: "more" },
+  "advanced-ml": { status: "In progress", homepageSection: "more" },
+  "bel-bullets": { status: "Live", homepageSection: "more" },
+}
+
+const projectOrder = [
+  "marketing-analytics",
+  "letterboxd-rss",
+  "financial-analyst-agent",
+  "the-altarasa",
+  "job-tracker-extension",
+  "markov-chains-heavy-tails",
+  "advanced-ml",
+  "bel-bullets",
+]
+
 function portableBlock(
   key: string,
   text: string,
@@ -121,7 +143,8 @@ async function projectDocument(project: Project, order: number) {
     title: project.title,
     slug: { _type: "slug", current: project.slug },
     featured: true,
-    order,
+    order: projectOrder.indexOf(project.slug) === -1 ? order : projectOrder.indexOf(project.slug),
+    ...cardMetadata[project.slug],
     year: Number(project.year),
     category: project.category,
     subtitle: project.subtitle,

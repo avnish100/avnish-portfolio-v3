@@ -50,6 +50,8 @@ export default defineType({
     defineField({ name: "title", type: "string", group: "basics", validation: (Rule) => Rule.required() }),
     defineField({ name: "slug", type: "slug", group: "basics", options: { source: "title" }, validation: (Rule) => Rule.required() }),
     defineField({ name: "featured", type: "boolean", group: "basics", initialValue: true }),
+    defineField({ name: "homepageSection", title: "Homepage section", type: "string", group: "basics", initialValue: "more", options: { list: [{ title: "Selected work", value: "selected" }, { title: "More work", value: "more" }] }, validation: (Rule) => Rule.required() }),
+    defineField({ name: "status", type: "string", group: "basics", options: { list: ["Live", "Prototype", "In progress", "Proposal"] }, validation: (Rule) => Rule.required() }),
     defineField({ name: "order", type: "number", group: "basics", validation: (Rule) => Rule.integer().min(0) }),
     defineField({ name: "year", type: "number", group: "basics", validation: (Rule) => Rule.required().integer() }),
     defineField({ name: "category", type: "string", group: "basics", options: { list: ["case-study", "project", "experiment", "writing"] }, validation: (Rule) => Rule.required() }),

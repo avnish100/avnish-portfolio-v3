@@ -3,13 +3,14 @@
 import { FadeIn } from "./fade-in"
 
 const timeline = [
+  { period: "Current", role: "Data Sciences & Business Analytics — ESSEC & CentraleSupélec" },
   { period: "2023–Now", role: "Software Engineer — Deloitte" },
   { period: "2023", role: "Software Engineer — Zebra Technologies" },
 ]
 
 const skills = [
-  "Product discovery", "Experimentation", "Python", "SQL", "React",
-  "Next.js", "TypeScript", "Node.js", "GraphQL",
+  "Python", "SQL", "Statistical modelling", "Machine learning", "TypeScript",
+  "React", "Node.js",
 ]
 
 export function About() {
@@ -24,16 +25,18 @@ export function About() {
 
         <FadeIn delay={0.1}>
           <p className="mb-10 max-w-2xl font-serif text-xl italic leading-relaxed tracking-tight md:text-2xl">
-            I like problems that start with an unclear question and end with a
-            shipped change, a useful answer, or a better decision.
+            I like building things and figuring things out. Sometimes that means
+            writing software; sometimes it means exploring a dataset or
+            understanding how a business works.
           </p>
         </FadeIn>
 
         <FadeIn delay={0.12}>
           <p className="mb-10 max-w-2xl text-[14px] leading-relaxed text-muted-foreground">
-            My work sits between engineering, data, and product. I spend time
-            clarifying what success means, understanding the tradeoffs, and
-            making the result useful to the people who need to act on it.
+            I’m currently studying Data Sciences &amp; Business Analytics at ESSEC
+            and CentraleSupélec. My background is in software engineering, and
+            I’m interested in work where I can use both technical and analytical
+            skills.
           </p>
         </FadeIn>
 

@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/next"
-import { ThemeProvider } from "@/components/portfolio/theme-provider"
-import { AppWrapper } from "@/components/portfolio/app-wrapper"
-import { CursorWrapper } from "@/components/portfolio/cursor-wrapper"
+import { SiteShell } from "@/components/portfolio/site-shell"
 import "./globals.css"
 
 export const metadata: Metadata = {
@@ -23,12 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="font-sans antialiased">
-        <ThemeProvider>
-          <AppWrapper>
-            {children}
-          </AppWrapper>
-          <CursorWrapper />
-        </ThemeProvider>
+        <SiteShell>{children}</SiteShell>
         <Analytics />
       </body>
     </html>

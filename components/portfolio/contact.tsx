@@ -36,8 +36,8 @@ export function Contact() {
 
         <FadeIn delay={0.05}>
           <p className="text-[15px] mb-6 leading-relaxed">
-            I’m always happy to talk about product engineering, data and
-            analytics work, or an interesting problem that still needs framing.
+            Have something to build or a question to investigate? I’d like to
+            hear about it.
           </p>
         </FadeIn>
 

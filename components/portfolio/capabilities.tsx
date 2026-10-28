@@ -4,27 +4,25 @@ import { FadeIn } from "./fade-in"
 
 const capabilities = [
   {
-    title: "Data science",
-    description: "Models and analysis that make uncertainty easier to reason about.",
+    title: "Software engineering",
+    description: "Building applications, integrations and tools, from the interface to the backend.",
   },
   {
-    title: "Product analytics",
-    description: "Measurement, funnels, and experiments tied to an actual decision.",
+    title: "Data science & analysis",
+    description: "Exploring data, building models and testing how well they explain or predict what happens.",
   },
   {
-    title: "Product engineering",
-    description: "Useful, maintainable experiences built from idea through delivery.",
+    title: "Business & product",
+    description: "Understanding customer behaviour, evaluating ideas and deciding what is worth building.",
   },
 ]
-
-const process = ["Frame the question", "Define success", "Build the smallest useful thing", "Learn and iterate"]
 
 export function Capabilities() {
   return (
     <section className="border-t border-border py-16">
       <div className="mx-auto max-w-4xl px-6">
         <FadeIn>
-          <p className="eyebrow mb-8">What I do</p>
+          <p className="eyebrow mb-8">What I work on</p>
         </FadeIn>
 
         <div className="grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">
@@ -39,17 +37,6 @@ export function Capabilities() {
             </FadeIn>
           ))}
         </div>
-
-        <FadeIn delay={0.2}>
-          <div className="mt-8 flex flex-wrap gap-x-3 gap-y-2 text-[12px] text-muted-foreground">
-            {process.map((step, index) => (
-              <span key={step} className="flex items-center gap-3">
-                <span>{step}</span>
-                {index < process.length - 1 && <span aria-hidden="true">→</span>}
-              </span>
-            ))}
-          </div>
-        </FadeIn>
       </div>
     </section>
   )
