@@ -4,10 +4,10 @@ import Link from "next/link"
 import { FadeIn } from "./fade-in"
 
 interface Post {
-  slug: string
   title: string
   description: string
   date: string
+  url: string
 }
 
 export function BlogPreviewClient({ posts }: { posts: Post[] }) {
@@ -29,10 +29,12 @@ export function BlogPreviewClient({ posts }: { posts: Post[] }) {
         </FadeIn>
 
         <div className="divide-y divide-border">
-          {posts.map((post, i) => (
-            <FadeIn key={post.slug} delay={i * 0.05}>
-              <Link
-                href={`/blog/${post.slug}`}
+          {posts.slice(0, 4).map((post, i) => (
+            <FadeIn key={post.url} delay={i * 0.05}>
+              <a
+                href={post.url}
+                target={post.url.startsWith("http") ? "_blank" : undefined}
+                rel={post.url.startsWith("http") ? "noreferrer" : undefined}
                 className="group block py-5"
               >
                 <div className="flex items-start justify-between gap-4">
@@ -51,7 +53,7 @@ export function BlogPreviewClient({ posts }: { posts: Post[] }) {
                     })}
                   </time>
                 </div>
-              </Link>
+              </a>
             </FadeIn>
           ))}
         </div>

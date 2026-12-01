@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { getAllPosts } from "@/lib/blog"
+import { ArrowUpRight } from "lucide-react"
+import { getWritingPosts, SUBSTACK_URL } from "@/lib/substack"
 import { ThemeToggle } from "@/components/portfolio/theme-toggle"
 
 export const metadata = {
@@ -7,8 +8,8 @@ export const metadata = {
   description: "Writing about engineering, product management, and building software.",
 }
 
-export default function BlogPage() {
-  const posts = getAllPosts()
+export default async function BlogPage() {
+  const posts = await getWritingPosts()
 
   return (
     <main className="min-h-screen">
@@ -29,15 +30,28 @@ export default function BlogPage() {
 
       <section className="pt-28 pb-16">
         <div className="mx-auto max-w-3xl px-6">
-          <h1 className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-8">
-            Writing
-          </h1>
+          <div className="flex items-center justify-between mb-8">
+            <h1 className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              Writing
+            </h1>
+            <a
+              href={SUBSTACK_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground transition-colors link-underline"
+            >
+              Visit Substack
+              <ArrowUpRight className="size-3.5" />
+            </a>
+          </div>
 
           <div className="divide-y divide-border">
             {posts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
+              <a
+                key={post.url}
+                href={post.url}
+                target={post.url.startsWith("http") ? "_blank" : undefined}
+                rel={post.url.startsWith("http") ? "noreferrer" : undefined}
                 className="group block py-5"
               >
                 <div className="flex items-start justify-between gap-4">
@@ -48,7 +62,7 @@ export default function BlogPage() {
                     <p className="text-[13px] text-muted-foreground mt-1.5 line-clamp-1 leading-relaxed tracking-[0.01em]">
                       {post.description}
                     </p>
-                    <div className="flex items-center gap-x-1 mt-2">
+                    {post.tags.length > 0 && <div className="flex items-center gap-x-1 mt-2">
                       {post.tags.map((tag, i) => (
                         <span key={tag} className="flex items-center gap-1">
                           <span className="text-[11px] text-muted-foreground/70 tracking-wide">
@@ -64,7 +78,7 @@ export default function BlogPage() {
                           )}
                         </span>
                       ))}
-                    </div>
+                    </div>}
                   </div>
                   <time className="shrink-0 text-[13px] text-muted-foreground/60 tabular-nums">
                     {new Date(post.date).toLocaleDateString("en-US", {
@@ -73,7 +87,7 @@ export default function BlogPage() {
                     })}
                   </time>
                 </div>
-              </Link>
+              </a>
             ))}
           </div>
         </div>

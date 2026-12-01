@@ -1,9 +1,8 @@
-import Link from "next/link"
-import { getAllPosts } from "@/lib/blog"
+import { getWritingPosts } from "@/lib/substack"
 import { BlogPreviewClient } from "./blog-preview-client"
 
-export function BlogPreview() {
-  const posts = getAllPosts()
+export async function BlogPreview() {
+  const posts = await getWritingPosts()
 
   return <BlogPreviewClient posts={posts} />
 }
